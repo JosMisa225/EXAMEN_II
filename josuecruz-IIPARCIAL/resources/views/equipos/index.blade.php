@@ -13,6 +13,7 @@
                 <th>Marca</th>
                 <th>Fecha de adquisición</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -24,6 +25,9 @@
                     <td>{{ $equipo->marca }}</td>
                     <td>{{ $equipo->fecha_adquisicion->format('d/m/Y') }}</td>
                     <td>{{ ucfirst($equipo->estado) }}</td>
+                    <td class="acciones">
+                        <a href="{{ route('equipos.edit', $equipo->id) }}"><button type="button">Editar</button></a>
+                    </td>
                 </tr>
             @empty
                 <tr>
