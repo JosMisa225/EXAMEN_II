@@ -2,6 +2,7 @@
 
 @section('contenido')
     <h1>Equipos Informáticos Registrados</h1>
+
     <p><a href="{{ route('equipos.create') }}">+ Registrar nuevo equipo</a></p>
 
     <table>
@@ -26,12 +27,22 @@
                     <td>{{ $equipo->fecha_adquisicion->format('d/m/Y') }}</td>
                     <td>{{ ucfirst($equipo->estado) }}</td>
                     <td class="acciones">
-                        <a href="{{ route('equipos.edit', $equipo->id) }}"><button type="button">Editar</button></a>
+                        <a href="{{ route('equipos.edit', $equipo->id) }}">
+                            <button type="button">Editar</button>
+                        </a>
+
+                        <form method="POST"
+                              action="{{ route('equipos.destroy', $equipo->id) }}"
+                              onsubmit="return confirm('¿Está seguro de eliminar el equipo {{ $equipo->codigo }}?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Eliminar</button>
+                        </form>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6">No hay equipos registrados.</td>
+                    <td colspan="7">No hay equipos registrados.</td>
                 </tr>
             @endforelse
         </tbody>
